@@ -186,8 +186,7 @@ async function loadData(){
  message("status",date?"Última actualización: "+date:"Datos cargados ♡");
 }
 async function showApp(){
- canEdit=JENIEL_EMAIL!=="jenielmarrero31@gmail.com"
-  && user.email.toLowerCase()===JENIEL_EMAIL.toLowerCase();
+ canEdit = user.email?.trim().toLowerCase() === JENIEL_EMAIL.trim().toLowerCase();
  $("login").style.display="none";
  $("app").style.display="block";
  $("welcome").textContent="Hola, "+user.email.split("@")[0]+" ♡";
