@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El rinconcito de Jeniel ♡</title>
+<style>
+:root{--pink:#f6cadd;--rose:#d979a5;--pale:#fff5fa;--ink:#75465c;--cream:#fffdfd;--line:#f1d6e3}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff5fa,#fffafd 55%,#fff2f8);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:780px;margin:auto;padding:18px 14px 40px}.hero{text-align:center;padding:26px 18px 22px;background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 8px 24px #d979a51a;position:relative;overflow:hidden}
+.bow{font-size:30px}.eyebrow{letter-spacing:2px;text-transform:uppercase;font-size:11px;color:#b87596}.hero h1{font-family:Georgia,serif;font-size:clamp(28px,7vw,42px);margin:8px 0;color:#bd6f95}.hero p{margin:8px auto 0;max-width:460px;line-height:1.6;font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:15px;box-shadow:0 5px 18px #d979a510}.card h2{font-family:Georgia,serif;color:#bd6f95;font-size:22px;margin:0 0 12px}.sub{font-size:12px;color:#a77b91;margin-top:-5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#a16b87}.field input,.field select{width:100%;padding:11px;border:1px solid #edcddd;border-radius:12px;background:#fffafd;color:var(--ink);font:inherit;font-size:15px;outline-color:#d979a5}
+button{border:0;border-radius:14px;padding:11px 14px;background:#d979a5;color:white;font-weight:700;font-size:14px;cursor:pointer}button.secondary{background:#fff0f7;color:#ad6289;border:1px solid #edcddd}button.danger{background:#fff;color:#b96e8d;border:1px solid #edcddd}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#fff5fa;border:1px solid #f3d9e5;border-radius:15px;padding:12px;text-align:center}.stat small{display:block;font-size:11px;color:#a16b87}.stat strong{display:block;font-size:19px;margin-top:5px;color:#bd6f95;overflow-wrap:anywhere}
+.progress{height:12px;border-radius:20px;background:#fbe4ef;overflow:hidden;margin:10px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#e9a8c7,#cc6e9a);border-radius:20px;transition:width .3s}
+.list{display:flex;flex-direction:column;gap:8px;margin-top:12px}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:#fff6fa;border:1px solid #f4dce7;font-size:13px}.item strong{color:#bd6f95}.item button{padding:6px 9px;font-size:11px;flex:0 0 auto}
+.checkrow{display:flex;gap:9px;align-items:center;background:#fff6fa;padding:12px;border:1px solid #f4dce7;border-radius:13px;font-size:13px}.checkrow input{accent-color:#d979a5;width:18px;height:18px}
+.letter{text-align:center;line-height:1.8;font-family:Georgia,serif;font-size:16px;color:#98627e}.foot{text-align:center;font-size:11px;color:#b58aa0;padding:20px 6px}
+@media(max-width:460px){.grid{grid-template-columns:1fr 1fr}.summary{grid-template-columns:1fr}.stat{display:flex;justify-content:space-between;align-items:center}.stat strong{margin:0}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="hero"><div class="bow">୨୧ 🎀 ୨୧</div><div class="eyebrow">un pequeño espacio hecho con amor</div><h1>El rinconcito de Jeniel</h1><p>Un pasito a la vez, una quincena a la vez. Estoy orgullosa de ti y de todo lo que estás construyendo. ♡</p></header>
+
+<section class="card"><h2>♡ Tu presupuesto quincenal</h2><p class="sub">Puedes cambiar los montos cuando conozcas tus cuentas reales. Los valores iniciales son solo un ejemplo.</p>
+<div class="grid">
+<label class="field">Ingreso quincenal ($)<input id="income" type="number" min="0" value="400"></label>
+<label class="field">Transporte ($)<input id="transport" type="number" min="0" value="50"></label>
+<label class="field">Comida ($)<input id="food" type="number" min="0" value="80"></label>
+<label class="field">Internet / servicios ($)<input id="internet" type="number" min="0" value="20"></label>
+<label class="field">Deudas / imprevistos ($)<input id="debts" type="number" min="0" value="50"></label>
+<label class="field">Ahorro sugerido ($)<input id="savingPlan" type="number" min="0" value="60"></label>
+<label class="field">Gastos personales ($)<input id="personal" type="number" min="0" value="40"></label>
+</div>
+<div class="summary" style="margin-top:12px"><div class="stat"><small>Gastos + ahorro</small><strong id="spent">$300</strong></div><div class="stat"><small>Disponible / reserva</small><strong id="left">$100</strong></div><div class="stat"><small>Ahorro al mes aprox.</small><strong id="monthly">$120</strong></div></div>
+</section>
+
+<section class="card"><h2>🐷 Mi meta de ahorro</h2><div class="grid">
+<label class="field">Nombre de la meta<input id="goalName" value="Mi meta bonita"></label>
+<label class="field">Meta total ($)<input id="goalAmount" type="number" min="1" value="500"></label>
+<label class="field">Ahorro acumulado inicial ($)<input id="goalSaved" type="number" min="0" value="0"></label>
+</div><div class="progress"><div class="bar" id="goalBar"></div></div><div class="row" style="align-items:center"><strong id="goalProgress">0% alcanzado ♡</strong><span id="goalRemaining" style="text-align:right;font-size:13px">Faltan $500</span></div>
+<div class="row" style="margin-top:12px"><label class="field">Añadir ahorro ($)<input id="addAmount" type="number" min="0" placeholder="Ej. 20"></label><button id="addBtn">Añadir a mi meta ♡</button></div>
+</section>
+
+<section class="card"><h2>🎀 Tracker de quincenas</h2><p class="sub">Marca cada quincena cuando hayas separado tu ahorro.</p>
+<div class="grid"><label class="field">Ahorro registrado en esta quincena ($)<input id="trackerAmount" type="number" min="0" value="60"></label><label class="field">Quincena<select id="period"></select></label></div>
+<div class="row" style="margin-top:10px"><button id="markBtn">Marcar quincena ahorrada ♡</button><button class="secondary" id="unmarkBtn">Desmarcar</button></div>
+<div id="trackerList" class="list"></div>
+<div class="summary" style="margin-top:12px"><div class="stat"><small>Quincenas completadas</small><strong id="doneCount">0 / 24</strong></div><div class="stat"><small>Total registrado</small><strong id="totalTracked">$0</strong></div><div class="stat"><small>Constancia</small><strong id="streak">¡Tú puedes! ♡</strong></div></div>
+</section>
+
+<section class="card"><h2>💌 Un mensajito de Lin</h2><p class="letter">Amor, no tienes que hacerlo todo de golpe. Cada pequeño ahorro también cuenta, y quiero que tengas tranquilidad, que puedas cumplir tus metas sin sentirte presionado. Confío en ti y me hace feliz acompañarte en tus sueños. Esto es solo un recordatorio de que estoy de tu lado. Te quiero muchísimo. ♡</p></section>
+<div class="foot">Hecho con mucho amor, para ti. ୨୧<br>Los datos se guardan en este navegador y dispositivo.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(Number(n)||0);
+const keys=['income','transport','food','internet','debts','savingPlan','personal','goalName','goalAmount','goalSaved','trackerAmount','period'];
+const stateKey='jenielSavingsPlanner_v1';
+let data={};
+try{data=JSON.parse(localStorage.getItem(stateKey)||'{}')}catch(e){data={}}
+keys.forEach(k=>{if(data[k]!==undefined)$(k).value=data[k]});
+for(let i=1;i<=24;i++){let o=document.createElement('option');o.value=i;o.textContent=`Quincena ${i}`;$('period').appendChild(o)}
+if(data.period)$('period').value=data.period;
+let tracked=data.tracked||{};
+function save(){keys.forEach(k=>data[k]=$(k).value);data.tracked=tracked;localStorage.setItem(stateKey,JSON.stringify(data))}
+function budget(){let income=+$('income').value||0;let costs=['transport','food','internet','debts','savingPlan','personal'].reduce((s,k)=>s+(+$(k).value||0),0);$('spent').textContent=money(costs);$('left').textContent=money(income-costs);$('monthly').textContent=money((+$('savingPlan').value||0)*2);save()}
+function goal(){let target=Math.max(1,+$('goalAmount').value||1),saved=Math.max(0,+$('goalSaved').value||0),pct=Math.min(100,saved/target*100);$('goalBar').style.width=pct+'%';$('goalProgress').textContent=Math.floor(pct)+'% alcanzado ♡';$('goalRemaining').textContent='Faltan '+money(Math.max(0,target-saved));save()}
+function tracker(){let done=Object.values(tracked).filter(x=>x.done).length,total=Object.values(tracked).reduce((s,x)=>s+(x.done?(+x.amount||0):0),0);$('doneCount').textContent=done+' / 24';$('totalTracked').textContent=money(total);$('streak').textContent=done===24?'¡Meta cumplida! 🎀':done?'¡Vas muy bien! ♡':'¡Tú puedes! ♡';let list=$('trackerList');list.innerHTML='';for(let i=1;i<=24;i++){let t=tracked[i];let div=document.createElement('div');div.className='item';let label=document.createElement('span');label.textContent=(t&&t.done?'♡ ✓ ':'♡ ')+`Quincena ${i}`;let val=document.createElement('strong');val.textContent=t&&t.done?money(t.amount):'Pendiente';div.append(label,val);list.appendChild(div)}save()}
+keys.filter(k=>!['period','trackerAmount'].includes(k)).forEach(k=>$(k).addEventListener('input',()=>{budget();goal()}));
+$('period').addEventListener('change',save);$('trackerAmount').addEventListener('input',save);
+$('addBtn').addEventListener('click',()=>{let n=Math.max(0,+$('addAmount').value||0);$('goalSaved').value=(Math.max(0,+$('goalSaved').value||0)+n).toFixed(2);$('addAmount').value='';goal()});
+$('markBtn').addEventListener('click',()=>{let p=$('period').value;tracked[p]={done:true,amount:Math.max(0,+$('trackerAmount').value||0)};tracker();save()});
+$('unmarkBtn').addEventListener('click',()=>{delete tracked[$('period').value];tracker();save()});
+budget();goal();tracker();
+</script></body></html>
